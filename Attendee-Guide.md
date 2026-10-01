@@ -1,0 +1,44 @@
+# Attendee Guide
+
+Written for attendees, and for the volunteers who help them.
+
+## Before the event
+
+1. **Install EventKit.** Use the link the organizers sent.
+   - **Windows:** run `EventKit-Setup-x.y.z-x64.exe`. It installs for your user only, so no admin password is needed. If SmartScreen says "Windows protected your PC", click *More info → Run anyway*. That only happens with unsigned builds.
+   - **macOS:** open the `.dmg` (Apple Silicon `arm64` or Intel `x64`) and drag EventKit to Applications.
+   - **Linux:** use the `.AppImage` (`chmod +x`, then run it) or the `.deb` (`sudo apt install ./EventKit-*.deb`).
+2. **Sign in.** Click **Continue with Google** and pick the Google account with the **same email you RSVP'd with**. Your browser opens Google's normal sign-in page; EventKit never sees your password. When the browser says "Signed in", go back to EventKit.
+3. **Click "Set up my laptop".** Keep the laptop plugged in and online. Setup installs:
+   - Git
+   - the Flutter SDK
+   - Java 17
+   - the Android SDK
+   - Chrome
+   - VS Code with the Flutter extensions
+   - Flutter DevTools
+   - a starter project
+
+   It can take a while on slow Wi-Fi. You can close the window, because setup continues in the tray and resumes if the network drops.
+4. **Ready.** When every item shows ✓, the **Profile & QR** tab shows your attendance code.
+
+## At the door
+
+Open EventKit → **Profile & QR** and show the code to the volunteer. It changes every minute, so a screenshot won't work. Once you're scanned, the app shows **You are checked in**.
+
+## The offline phase
+
+- A few minutes before it starts, EventKit says **safe to disconnect**. Turn off Wi-Fi, unplug Ethernet and don't tether to your phone.
+- **Keep EventKit running.** It lives in the system tray. Quitting it is recorded as a monitoring gap.
+- Everything you need is already installed: Flutter, the packages for the starter project and VS Code.
+- When the phase ends, reconnect. EventKit uploads its log by itself; the **Offline phase** tab shows "Up to date" when it's done.
+
+## What EventKit records
+
+- **Setup:** which tools were installed and whether `flutter doctor` passed.
+- **Offline phase:** when your laptop had a network connection and whether the internet was reachable. Websites, traffic contents and files are **not** recorded.
+- **Check-in:** when you were scanned, and by which volunteer.
+
+## Common problems
+
+See [[Troubleshooting]]. The most common one: **"… is not on the RSVP list"** means your Google account's email differs from your RSVP email. Ask the help desk to update your RSVP email, or sign in with the other Google account.
