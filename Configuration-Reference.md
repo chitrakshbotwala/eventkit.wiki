@@ -2,21 +2,21 @@
 
 ## Server (`apps/server/.env`)
 
-| Variable                                     | Notes                                                                                                                                 |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                                   | `production` enforces the settings below and disables placeholder artifacts                                                           |
-| `PUBLIC_BASE_URL`                            | Public origin, `https://` required in production                                                                                      |
-| `DATABASE_URL`                               | `file:./dev.db` (SQLite) or `postgresql://...` (see [Deploying](Deploying-the-Server))                                           |
-| `DATA_DIR`                                   | Manifest cache, LAN mirror (`mirror/`) and desktop updates (`updates/`)                                                               |
-| `MANIFEST_SIGNING_KEY`                       | Ed25519 private key (from `pnpm keys:gen`). Keep it secret                                                                            |
-| `MIN_APP_VERSION`                            | Older desktop apps are refused at readiness                                                                                           |
-| `EVENT_SLUG`, `EVENT_NAME`, `EVENT_TIMEZONE` | Single event per deployment                                                                                                           |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`   | Google OAuth "Web application" client for attendee sign-in. Required in production. See [Google sign-in setup](Google-Sign-In-Setup) |
-| `CONTACT_HINT`                               | Shown when a Google account is not on the RSVP list                                                                                   |
-| `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD`    | First superadmin, created by the seed                                                                                                 |
-| `TRUST_PROXY`                                | `true` behind a reverse proxy, so rate limits see client IPs                                                                          |
-| `ADMIN_ORIGINS`                              | Extra origins allowed to call admin APIs (the Vite dev server)                                                                        |
-| `GITHUB_TOKEN`                               | Optional. Raises the GitHub API limit for the manifest resolver                                                                       |
+| Variable                                     | Notes                                                                                                                                                                                          |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                                   | `production` enforces the settings below and disables placeholder artifacts                                                                                                                    |
+| `PUBLIC_BASE_URL`                            | The server's public address, e.g. `https://event.example.org`: your domain, not the VPS IP. `https://` required in production. See [Choosing the server address](Deploying-the-Server#choosing-the-server-address) |
+| `DATABASE_URL`                               | `file:./dev.db` (SQLite) or `postgresql://...` (see [Deploying](Deploying-the-Server))                                                                                                    |
+| `DATA_DIR`                                   | Manifest cache, LAN mirror (`mirror/`) and desktop updates (`updates/`)                                                                                                                        |
+| `MANIFEST_SIGNING_KEY`                       | Ed25519 private key (from `pnpm keys:gen`). Keep it secret                                                                                                                                     |
+| `MIN_APP_VERSION`                            | Older desktop apps are refused at readiness                                                                                                                                                    |
+| `EVENT_SLUG`, `EVENT_NAME`, `EVENT_TIMEZONE` | Single event per deployment                                                                                                                                                                    |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`   | Google OAuth "Web application" client for attendee sign-in. Required in production. See [Google sign-in setup](Google-Sign-In-Setup)                                                          |
+| `CONTACT_HINT`                               | Shown when a Google account is not on the RSVP list                                                                                                                                            |
+| `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD`    | First superadmin, created by the seed                                                                                                                                                          |
+| `TRUST_PROXY`                                | `true` behind a reverse proxy, so rate limits see client IPs                                                                                                                                   |
+| `ADMIN_ORIGINS`                              | Extra origins allowed to call admin APIs (the Vite dev server)                                                                                                                                 |
+| `GITHUB_TOKEN`                               | Optional. Raises the GitHub API limit for the manifest resolver                                                                                                                                |
 
 ## Desktop build (`apps/desktop/.env`, baked in at build time)
 

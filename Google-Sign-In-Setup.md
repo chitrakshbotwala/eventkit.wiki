@@ -3,6 +3,7 @@
 1. Go to [Google Cloud console](https://console.cloud.google.com/) and create a project, for example "EventKit".
 2. **OAuth consent screen** (Google Auth Platform → Branding / Audience):
    - Set the app name and support email. User type: **External**.
+   - **Authorized domains:** add your registered domain, e.g. `example.org` for `event.example.org`. Google only accepts redirect URIs on authorized domains.
    - Scopes are only `openid`, `email` and `profile`. These are non-sensitive, so Google does not need to review the app.
    - **Publish the app** ("In production"). While it is in "Testing", only the test users you list can sign in.
 3. **Credentials** → Create OAuth client ID → **Web application**:

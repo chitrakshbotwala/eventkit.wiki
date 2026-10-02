@@ -1,8 +1,31 @@
 # Deploying the Server (VPS)
 
+## Choosing the server address
+
+`PUBLIC_BASE_URL` is the HTTPS address of your server: a **hostname you control** that points at the VPS, such as `https://event.example.org`. It is not the VPS's IP address, because:
+
+- Google sign-in only accepts redirect URIs on a real domain (public top-level domain, listed under Authorized domains), never a bare IP.
+- Caddy gets the HTTPS certificate for that hostname automatically.
+- The address is baked into the desktop installers, so a hostname lets you move to another VPS later by changing DNS only.
+
+To get one, buy a domain (any registrar, roughly $10 a year) or use a subdomain of one you or your community already have. Then add an **A record** pointing at the VPS's public IP (shown in your VPS provider's dashboard, or run `curl -4 ifconfig.me` on the VPS). Check it with `nslookup event.example.org` before starting Caddy.
+
+Use exactly the same value, with no trailing slash, everywhere:
+
+| Where                         | Value                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------- |
+| `apps/server/.env` on the VPS | `PUBLIC_BASE_URL=https://event.example.org`                             |
+| `deploy/Caddyfile`            | `event.example.org {`                                                   |
+| GitHub repository variable    | `EVENTKIT_SERVER_URL=https://event.example.org` (baked into installers) |
+| Google OAuth client           | redirect URI `https://event.example.org/auth/google/callback`           |
+
+Pick it before building installers: changing it later means rebuilding them and every attendee reinstalling.
+
+## Steps
+
 A small VPS is enough: 1 vCPU, 1–2 GB RAM, Ubuntu 24.04. Allow some bandwidth for the installer downloads it hosts (about 100 MB per attendee); the toolchain itself comes from the upstream CDNs, not the VPS. The server is one Node process behind Caddy, which handles HTTPS automatically. It uses SQLite on local disk. Commands are for Ubuntu and run as root unless noted.
 
-1. **DNS.** Point an A/AAAA record (for example `event.example.org`) at the VPS.
+1. **DNS.** Point an A (and AAAA, if the VPS has IPv6) record for your chosen hostname, for example `event.example.org`, at the VPS's IP. See [Choosing the server address](Deploying-the-Server#choosing-the-server-address).
 2. **Packages.**
    ```sh
    curl -fsSL https://deb.nodesource.com/setup_22.x | bash -

@@ -1,10 +1,10 @@
 # Development
 
-You need Node.js 22.12+ and pnpm 10 (`corepack enable` provides pnpm).
+You need Node.js 22.12+ and pnpm 10 (`corepack enable` provides pnpm). With Nix, `nix-shell` provides both, plus everything Electron and Prisma need. On Linux, including NixOS, it is an FHS environment, so the binaries pnpm downloads run unpatched.
 
 ```sh
 pnpm install
-pnpm setup          # copies .env files, generates the manifest signing keys, creates and seeds the SQLite DB
+pnpm bootstrap      # copies .env files, generates the manifest signing keys, creates and seeds the SQLite DB
 pnpm dev:simulate   # server :8080, admin site :5173, desktop app in simulate mode
 ```
 
@@ -16,19 +16,20 @@ pnpm dev:simulate   # server :8080, admin site :5173, desktop app in simulate mo
   - `--simulate-speed=4` runs the simulation faster.
 - **Real mode.** `pnpm dev` (without `:simulate`) runs the real installers against your machine. It only works once the manifest is resolved (Admin → Settings → Manifest → Refresh), because placeholder artifacts are refused outside simulate mode.
 
-| Command                                           | What it does                                      |
-| ------------------------------------------------- | ------------------------------------------------- |
-| `pnpm dev` / `pnpm dev:simulate`                  | Run server, admin and desktop together            |
-| `pnpm dev -- --only=server,admin`                 | Run a subset                                      |
-| `pnpm test`                                       | Unit and integration tests (Vitest)               |
-| `pnpm lint` / `pnpm typecheck` / `pnpm format`    | ESLint, `tsc`, Prettier                           |
-| `pnpm build`                                      | Build shared, server, admin and desktop           |
-| `pnpm keys:gen`                                   | New Ed25519 manifest key pair                     |
-| `pnpm --filter @eventkit/server admin:create`     | Create or reset an admin user                     |
-| `pnpm --filter @eventkit/server manifest:resolve` | Resolve upstream versions and hashes from the CLI |
-| `pnpm --filter @eventkit/server mirror:sync`      | Download every manifest artifact into the mirror  |
-| `pnpm --filter @eventkit/desktop dist:win`        | Build installers (`dist:mac`, `dist:linux`)       |
-| `node scripts/split-branches.mjs`                 | Rebuild the `server` and `desktop` branches       |
+| Command                                           | What it does                                                                                         |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `pnpm dev` / `pnpm dev:simulate`                  | Run server, admin and desktop together                                                               |
+| `pnpm dev -- --only=server,admin`                 | Run a subset                                                                                         |
+| `pnpm test`                                       | Unit and integration tests (Vitest)                                                                  |
+| `pnpm lint` / `pnpm typecheck` / `pnpm format`    | ESLint, `tsc`, Prettier                                                                              |
+| `pnpm build`                                      | Build shared, server, admin and desktop                                                              |
+| `pnpm bootstrap`                                  | First-time setup: .env files, keys, database, seed data (not `pnpm setup`, which is a pnpm built-in) |
+| `pnpm keys:gen`                                   | New Ed25519 manifest key pair                                                                        |
+| `pnpm --filter @eventkit/server admin:create`     | Create or reset an admin user                                                                        |
+| `pnpm --filter @eventkit/server manifest:resolve` | Resolve upstream versions and hashes from the CLI                                                    |
+| `pnpm --filter @eventkit/server mirror:sync`      | Download every manifest artifact into the mirror                                                     |
+| `pnpm --filter @eventkit/desktop dist:win`        | Build installers (`dist:mac`, `dist:linux`)                                                          |
+| `node scripts/split-branches.mjs`                 | Rebuild the `server` and `desktop` branches                                                          |
 
 
 ## Testing
