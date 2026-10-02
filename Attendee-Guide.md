@@ -2,7 +2,9 @@
 
 Written for attendees, and for the volunteers who help them.
 
-## Before the event
+## Before the event: set up at home
+
+**Do all of this at home, before the "Ready by" date in your event email.** Nothing can be downloaded at the venue. Setup downloads several GB, so use a good home connection and allow an hour or more.
 
 1. **Install EventKit.** Use the link the organizers sent.
    - **Windows:** run `EventKit-Setup-x.y.z-x64.exe`. It installs for your user only, so no admin password is needed. If SmartScreen says "Windows protected your PC", click *More info → Run anyway*. That only happens with unsigned builds.
@@ -17,14 +19,16 @@ Written for attendees, and for the volunteers who help them.
    - Chrome
    - VS Code with the Flutter extensions
    - Flutter DevTools
-   - a starter project
+   - a starter project, its packages and the Android build cache
 
-   It can take a while on slow Wi-Fi. You can close the window, because setup continues in the tray and resumes if the network drops.
-4. **Ready.** When every item shows ✓, the **Profile & QR** tab shows your attendance code.
+   You can close the window, because setup continues in the tray and resumes if the network drops.
+4. **Ready.** When every item shows ✓, the **Profile & QR** tab shows your attendance code. If you see "needs repair" later, click **Repair setup** (Profile & QR) while you're still at home.
+
+Bring the laptop and its charger. You don't need internet at the venue to show your code.
 
 ## At the door
 
-Open EventKit → **Profile & QR** and show the code to the volunteer. It changes every minute, so a screenshot won't work. Once you're scanned, the app shows **You are checked in**.
+Open EventKit → **Profile & QR** and show the code to the volunteer. It works offline and changes every minute, so a screenshot won't work. Once you're scanned, the app shows **You are checked in**.
 
 ## The offline phase
 

@@ -28,7 +28,9 @@ Optional signing secrets (see "Code signing" below):
    git fetch origin desktop && git tag v0.2.0 origin/desktop && git push origin v0.2.0
    ```
 3. The **Release desktop app** workflow builds Windows, macOS and Linux installers and attaches them, with `SHA256SUMS.txt`, to a **draft** GitHub release. Review it, then publish.
-4. **Auto-update:** copy every file of the release, including `latest*.yml`, into `/var/lib/eventkit/data/updates/` on the VPS. Running apps pick them up and install on next quit.
+4. **Publish to the VPS:** copy every file of the release, including `latest*.yml`, into `/var/lib/eventkit/data/updates/`. This serves two purposes:
+   - **Attendee download links.** The repository is private, so attendees can't download from GitHub. Link to `https://<your-server>/updates/<installer file>` instead.
+   - **Auto-update.** Running apps pick up a newer version and install it on next quit. Publish the final version **before attendees start setting up**. A later update would be downloaded wherever the laptop is, including the venue.
 
 ```sh
 pnpm --filter @eventkit/desktop dist:win     # NSIS one-click, per-user (no UAC)

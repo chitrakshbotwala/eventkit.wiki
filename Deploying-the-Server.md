@@ -1,6 +1,6 @@
 # Deploying the Server (VPS)
 
-A small VPS is enough: 1 vCPU, 1–2 GB RAM, Ubuntu 24.04. Add 30 GB of disk if it also hosts the mirror. The server is one Node process behind Caddy, which handles HTTPS automatically. It uses SQLite on local disk. Commands are for Ubuntu and run as root unless noted.
+A small VPS is enough: 1 vCPU, 1–2 GB RAM, Ubuntu 24.04. Allow some bandwidth for the installer downloads it hosts (about 100 MB per attendee); the toolchain itself comes from the upstream CDNs, not the VPS. The server is one Node process behind Caddy, which handles HTTPS automatically. It uses SQLite on local disk. Commands are for Ubuntu and run as root unless noted.
 
 1. **DNS.** Point an A/AAAA record (for example `event.example.org`) at the VPS.
 2. **Packages.**

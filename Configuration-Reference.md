@@ -32,7 +32,7 @@ These are changed in the admin site under **Settings**, not in `.env`:
 - pinned Flutter version and per-component toggles;
 - Android packages and NDK;
 - minimum free disk space and minimum app version;
-- LAN mirror URL and starter project;
+- starter project (and the optional LAN mirror URL);
 - admin users and 2FA.
 
 Production `.env` template: [`deploy/server.env.example`](https://github.com/chitrakshbotwala/eventkit/tree/server/deploy/server.env.example).

@@ -25,7 +25,7 @@
 | Symptom | Fix |
 | --- | --- |
 | "Development manifest… only simulate mode can install" | The server's manifest isn't resolved. Admin → Settings → Manifest → **Refresh manifest**. |
-| Download fails with a hash mismatch | An upstream file changed, often Chrome. Refresh the manifest, or set up the LAN mirror. |
+| Download fails with a hash mismatch | An upstream file changed, often Chrome. Refresh the manifest (organizers), then the attendee clicks **Retry**. |
 | Stuck or failed component | Setup → **Show live log**, then **Retry**. Setup resumes, so a retry rarely re-downloads. |
 | Low disk | Free space (Settings → Toolchain shows the minimum), then retry. |
 | Corporate proxy | EventKit uses the system proxy settings, so set the proxy in the OS. |
@@ -40,7 +40,7 @@ Help-desk tip: Admin → Attendees → open the attendee to see per-component pr
 | --- | --- |
 | ✓ checked in | Done |
 | ↺ already checked in | They were scanned before, so there's no double count |
-| ✗ not ready | Setup is not verified yet. Send them to the help desk |
+| ✗ not ready | Setup wasn't finished at home, and it can't be finished at the venue. A superadmin can check them in manually with a reason |
 | expired | The QR is older than about 2 minutes, probably a screenshot. Ask for the live app |
 | invalid | Not an EventKit code, or tampered |
 
