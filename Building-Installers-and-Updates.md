@@ -22,36 +22,68 @@ Optional signing secrets (see "Code signing" below):
 
 ## Cutting a release
 
-1. Bump `apps/desktop/package.json` → `version` on `main` and push. CI then syncs the `desktop` branch.
-2. Tag the `desktop` branch and push the tag:
-   ```sh
-   git fetch origin desktop && git tag v0.2.0 origin/desktop && git push origin v0.2.0
-   ```
-3. The **Release desktop app** workflow builds Windows, macOS and Linux installers and attaches them, with `SHA256SUMS.txt`, to a **draft** GitHub release. Review it, then publish.
-4. **Publish to the VPS:** copy every file of the release, including `latest*.yml`, into `/var/lib/eventkit/data/updates/`. This serves two purposes:
-   - **Attendee download links.** The repository is private, so attendees can't download from GitHub. Link to `https://<your-server>/updates/<installer file>` instead.
-   - **Auto-update.** Running apps pick up a newer version and install it on next quit. Publish the final version **before attendees start setting up**. A later update would be downloaded wherever the laptop is, including the venue.
+1. GitHub → **Actions** → **Release desktop app** → **Run workflow** on `main`, with the new version (for example `0.2.0`).
+2. The workflow bumps `apps/desktop/package.json`, tags `v0.2.0`, builds every installer, installs and launches each one (Linux under both Wayland and X11, and on Ubuntu, Debian, Fedora and Arch), then publishes the GitHub Release with download notes and `SHA256SUMS.txt`.
+3. Attendees download from `https://github.com/chitrakshbotwala/eventkit/releases/latest`, and installed apps update themselves from the same releases. Publish the final version **before attendees start setting up**: a later update would be downloaded wherever the laptop is, including the venue.
+
+Run it with no version for a test build (nothing is published), or with a version like `0.3.0-rc.1` for a pre-release that apps don't update to.
+
+Attendees download EventKit from this repository's GitHub Releases. Give them `https://github.com/<owner>/<repo>/releases/latest`: it always shows the newest release, with a download table per operating system and install instructions.
+
+**To release:** GitHub → Actions → **Release desktop app** → Run workflow on `main`, with a version such as `0.2.0`. The workflow:
+
+1. bumps `apps/desktop/package.json` on `main` and tags `v0.2.0`;
+2. builds every installer, with the server URL and manifest key from the repository variables `EVENTKIT_SERVER_URL` and `EVENTKIT_MANIFEST_PUBKEYS` built in;
+3. installs and launches each one (see launch tests below). Any failure stops the release;
+4. publishes the release with the download notes from `.github/release-notes.md` and `SHA256SUMS.txt`.
+
+Other ways to run it:
+
+- **No version:** a test build. Everything is built and launch-tested and the installers are attached to the run as artifacts, but nothing is published.
+- **Push a tag** `vX.Y.Z` that matches `apps/desktop/package.json`: releases that commit.
+- **A version with a suffix**, such as `0.3.0-rc.1`: a pre-release. It is not marked "Latest" and installed apps don't update to it, so use it to try a build before attendees get it.
+
+| File                             | For                                                 | Updates itself              |
+| -------------------------------- | --------------------------------------------------- | --------------------------- |
+| `EventKit-Setup-<v>-x64.exe`     | Windows 10 and 11 (Windows on Arm runs it emulated) | yes                         |
+| `EventKit-<v>-arm64.dmg`         | Macs with Apple silicon                             | only if Developer ID signed |
+| `EventKit-<v>-x64.dmg`           | Intel Macs                                          | only if Developer ID signed |
+| `EventKit-<v>-amd64.deb`         | Debian, Ubuntu, Mint, Pop!\_OS                      | no: install the new version |
+| `EventKit-<v>-x86_64.rpm`        | Fedora, RHEL, openSUSE                              | no: install the new version |
+| `EventKit-<v>-x86_64.pkg.tar.xz` | Arch, Manjaro, EndeavourOS (`pacman -U`)            | no: install the new version |
+| `EventKit-<v>-x86_64.AppImage`   | any other Linux                                     | yes                         |
+
+The `.zip`, `.blockmap` and `latest*.yml` files in a release are for auto-update.
+
+**Wayland and X11.** One Linux build runs on both. Electron uses Wayland natively when the session provides it, and X11 (or XWayland) otherwise. The window is tied to its desktop entry through the app id `eventkit` (`desktopName` in `apps/desktop/package.json`, `StartupWMClass` in the package), so docks show the right icon and name on both. On GNOME the tray icon needs the AppIndicator extension. Without it, launching EventKit again brings the window back.
+
+**AppImage needs FUSE 2** (`libfuse2`, or `fuse2` on Arch), which some distros no longer install by default. If it says "AppImages require FUSE", install that or use the distro's package. **On Ubuntu 24.04 and later**, Ubuntu also blocks the unprivileged user namespaces that Chromium's sandbox uses, so the AppImage fails to start there. The `.deb` installs the sandbox helper properly, so tell Ubuntu users to use the `.deb`.
+
+**Launch tests.** With `EVENTKIT_SMOKE_TEST=<file>`, a packaged build opens its window on a throwaway profile, makes one IPC round trip from the page, writes the result to the file and quits. `scripts/smoke-test.sh` wraps this. The release workflow runs it on:
+
+- the Windows exe, after a silent install;
+- the app inside the arm64 dmg;
+- the AppImage, under Xvfb (X11) and under headless Weston (Wayland);
+- the `.deb` on Ubuntu 24.04 and Debian 12, the `.rpm` on Fedora and the pacman package on Arch. Each is installed with the distro's package manager on a minimal image, which also checks that the declared dependencies are enough to run Electron.
+
+**Auto-update** (electron-updater):
+
+- Installed apps check this repository's releases 30 s after start and then every 4 hours, never during the offline phase. Updates download in the background, are verified against the sha512 in `latest*.yml`, and install on the next quit.
+- Publishing a release therefore updates every attendee's app. Publish the final version **before** attendees start setting up (see the runbook).
+- macOS installs only updates signed with the same Developer ID, so unsigned Mac builds don't auto-update. The `.deb`, `.rpm` and pacman packages update when the attendee installs the new version.
+- A build made outside the release workflow (without `MAIN_VITE_UPDATE_REPO`) checks `<server>/updates/` instead. Copy a release's files, including `latest*.yml`, into `DATA_DIR/updates/` to serve them there.
+
+**Local builds:**
 
 ```sh
 pnpm --filter @eventkit/desktop dist:win     # NSIS one-click, per-user (no UAC)
 pnpm --filter @eventkit/desktop dist:mac     # dmg + zip, arm64 and x64
-pnpm --filter @eventkit/desktop dist:linux   # AppImage + deb
+pnpm --filter @eventkit/desktop dist:linux   # AppImage, deb, rpm, pacman (needs rpm and bsdtar)
 ```
 
 Output goes to `apps/desktop/release/`. Set `MAIN_VITE_API_BASE_URL` (https) and `MAIN_VITE_MANIFEST_PUBKEYS` first, in `apps/desktop/.env` or the environment.
 
-**CI.**
-
-- `.github/workflows/ci.yml` runs format, lint, typecheck, tests and build on Ubuntu, plus desktop tests on Windows and macOS.
-- `.github/workflows/release.yml` builds all three platforms when a `v*` tag is pushed and attaches them to a draft GitHub release. The tag must match `apps/desktop/package.json`.
-- Configure the repository variables `EVENTKIT_SERVER_URL` and `EVENTKIT_MANIFEST_PUBKEYS`, plus the signing secrets below.
-
-**Auto-update** (electron-updater):
-
-- The app checks `<server>/updates/` 30 s after start and then every 4 hours. It never checks during the offline phase.
-- To publish an update, copy every file of a release, including `latest.yml`, `latest-mac.yml` and `latest-linux.yml`, into `DATA_DIR/updates/` on the server.
-- Updates install on the next quit. Downloads are verified with the sha512 in the yml.
-- The deb package updates through apt instead. AppImage, NSIS and the macOS zip self-update.
+**CI.** `.github/workflows/ci.yml` runs format, lint, typecheck, tests and build on Ubuntu, plus desktop tests on Windows and macOS, on every push to `main` and every pull request.
 
 ## Code signing and notarization
 

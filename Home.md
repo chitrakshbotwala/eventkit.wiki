@@ -24,6 +24,6 @@ EventKit runs a hands-on Flutter workshop from start to finish:
 | What | Branch | How it ships |
 | --- | --- | --- |
 | Server + admin site | [`server`](https://github.com/chitrakshbotwala/eventkit/tree/server) | `git clone -b server` on the VPS, then `deploy/update.sh` |
-| Desktop app | [`desktop`](https://github.com/chitrakshbotwala/eventkit/tree/desktop) | Push a `v*` tag, and GitHub Actions builds the installers |
+| Desktop app | built from [`main`](https://github.com/chitrakshbotwala/eventkit/tree/main) | Actions → **Release desktop app** builds, tests and publishes the installers to [Releases](https://github.com/chitrakshbotwala/eventkit/releases/latest) |
 
 Both are generated automatically from [`main`](https://github.com/chitrakshbotwala/eventkit/tree/main), where all development happens.

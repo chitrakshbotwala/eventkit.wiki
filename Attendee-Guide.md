@@ -6,7 +6,7 @@ Written for attendees, and for the volunteers who help them.
 
 **Do all of this at home, before the "Ready by" date in your event email.** Nothing can be downloaded at the venue. Setup downloads several GB, so use a good home connection and allow an hour or more.
 
-1. **Install EventKit.** Use the link the organizers sent.
+1. **Install EventKit.** Download it from [Releases](https://github.com/chitrakshbotwala/eventkit/releases/latest) (or the link the organizers sent) and pick your computer in the table: Windows `.exe`, Mac `.dmg` (Apple silicon or Intel), or for Linux the `.deb` (Ubuntu, Debian), `.rpm` (Fedora), `.pkg.tar.xz` (Arch) or `.AppImage` (anything else). The release page explains the one-time security prompts.
    - **Windows:** run `EventKit-Setup-x.y.z-x64.exe`. It installs for your user only, so no admin password is needed. If SmartScreen says "Windows protected your PC", click *More info → Run anyway*. That only happens with unsigned builds.
    - **macOS:** open the `.dmg` (Apple Silicon `arm64` or Intel `x64`) and drag EventKit to Applications.
    - **Linux:** use the `.AppImage` (`chmod +x`, then run it) or the `.deb` (`sudo apt install ./EventKit-*.deb`).

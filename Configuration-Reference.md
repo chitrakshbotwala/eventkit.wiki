@@ -24,6 +24,8 @@
 | ---------------------------- | ------------------------------------------------------------------------------------ |
 | `MAIN_VITE_API_BASE_URL`     | The event server. Packaged builds refuse anything but `https://` (or localhost)      |
 | `MAIN_VITE_MANIFEST_PUBKEYS` | Comma-separated Ed25519 public keys. Several keys allow rotation without a new build |
+| `MAIN_VITE_UPDATE_REPO`      | `owner/repo` whose GitHub Releases feed auto-update. Set by the release workflow     |
+| `MAIN_VITE_MAC_SIGNED`       | `1` for Developer ID-signed Mac builds; macOS auto-update is off otherwise           |
 
 ## Admin settings (stored in the database)
 

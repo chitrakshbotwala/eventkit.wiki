@@ -17,7 +17,7 @@ deploy            VPS files: Caddyfile, systemd unit, production .env template, 
 | --------- | --------------------------------------------------------- | -------------------------------------------------- |
 | `main`    | Everything. All development happens here and CI runs here | (source of truth)                                  |
 | `server`  | `packages/shared`, `apps/server`, `apps/admin`, `deploy/` | Cloned on the VPS, updated with `deploy/update.sh` |
-| `desktop` | `packages/shared`, `apps/desktop`, the release workflow   | Tag `v*` here to build installers                  |
+| `desktop` | `packages/shared`, `apps/desktop`, the release workflow   | Releases are built from `main` (see below)         |
 
 `server` and `desktop` are generated from `main` by `scripts/split-branches.mjs`. The `Sync deploy branches` workflow runs it after CI passes on `main`. Each sync adds a commit on top, with no force pushes, so `git pull` keeps working on the VPS. Never commit to those branches directly.
 
