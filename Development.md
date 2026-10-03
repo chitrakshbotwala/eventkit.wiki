@@ -40,4 +40,4 @@ pnpm dev:simulate   # server :8080, admin site :5173, desktop app in simulate mo
   - desktop: OAuth loopback listener, resumable downloader, setup engine state machine, env and PATH persistence, Windows quoting, network probes, local log.
 - `windows.test.ts` only runs on Windows. CI covers it.
 - Use `pnpm dev:simulate` with `--simulate-fail` and `--simulate-flaky` for end-to-end UI flows.
-- Before an event, do the fresh-VM runs from the runbook. They are the only test of the real installers against real upstreams.
+- The **Real setup test** workflow runs the real installers against real upstreams on fresh Windows, macOS, Ubuntu and Arch machines (`EVENTKIT_SETUP_TEST=<file>` makes a packaged build run setup without sign-in, check it with the readiness rules and write a report). Run it before an event and after changing the toolchain settings.
